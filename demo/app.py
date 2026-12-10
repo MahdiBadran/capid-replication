@@ -277,18 +277,21 @@ CSS = """
 .chip { display:inline-block; padding:4px 10px; border-radius:6px; margin-right:10px; font-weight:600; }
 .chip.keep, .badge.keep, .card .capid-keep { background:#bfdbfe; color:#1e3a8a; }
 .chip.mask, .badge.mask, .card .capid-mask { background:#fde68a; color:#78350f; }
+/* Fixed light surface + dark text so the card stays readable in any theme. */
 .card { border:1px solid #d1d5db; border-radius:10px; padding:14px 16px; margin:12px 0;
-  background: var(--block-background-fill, #fff); }
-.card .q { font-size:19px; margin-bottom:4px; }
-.card .meta { color:#6b7280; font-size:14px; margin-bottom:8px; }
-.card .label { font-weight:700; margin:12px 0 4px; }
+  background:#ffffff; color:#111827; }
+.card .q { font-size:19px; margin-bottom:4px; color:#111827 !important; }
+.card .meta { color:#6b7280 !important; font-size:14px; margin-bottom:8px; }
+.card .label { font-weight:700; margin:12px 0 4px; color:#111827 !important; }
 .card .ctx, .card .masked { font-size:19px; line-height:1.7; padding:10px 12px;
-  border-radius:8px; background:#f9fafb; border:1px solid #e5e7eb; }
+  border-radius:8px; background:#f9fafb; border:1px solid #e5e7eb; color:#111827 !important; }
 .card .ctx .capid-keep, .card .ctx .capid-mask { padding:2px 4px; border-radius:4px; font-weight:600; }
+.card .capid-keep { color:#1e3a8a !important; } .card .capid-mask { color:#78350f !important; }
 .badge { padding:2px 8px; border-radius:6px; font-weight:700; white-space:nowrap; }
 .capid-table { border-collapse:collapse; width:100%; margin:8px 0; font-size:17px; }
-.capid-table th, .capid-table td { border:1px solid #e5e7eb; padding:6px 10px; text-align:left; }
-.capid-table th { background:#f3f4f6; }
+.capid-table th, .capid-table td { border:1px solid #e5e7eb; padding:6px 10px; text-align:left; color:#111827 !important; }
+.capid-table th { background:#f3f4f6; color:#111827 !important; }
+.card details summary { color:#111827 !important; }
 .capid-table tr.ok td { background:#f0fdf4; } .capid-table tr.bad td { background:#fef2f2; }
 .capid-table td.mark { font-weight:800; text-align:center; }
 .warn { background:#fef3c7; border:1px solid #f59e0b; color:#78350f; padding:8px 12px;
