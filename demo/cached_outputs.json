@@ -1,0 +1,6 @@
+{
+  "_comment": "Real model outputs for the prepared examples, filled by demo/fill_cache.py after ONE GPU run (see notebooks/CAPID_demo_colab.ipynb). Keys are the context and question joined by \\u241f. 'cached' mode answers the prepared examples from here so the page works without a GPU; any other input shows 'live model not loaded'.",
+  "model_name": null,
+  "generated_at": null,
+  "entries": {}
+}

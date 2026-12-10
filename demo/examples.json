@@ -1,0 +1,62 @@
+{
+  "_comment": "Prepared demo examples. 'expected' holds OUR expected span labels (type + relevance) for the talk, shown as 'expected vs model' when available. Example 'capid_test_0' is the first sample of the authors' data/test.jsonl; its context/question/expected are loaded from that file at runtime (see fill_cache), not retyped here.",
+  "examples": [
+    {
+      "id": "nurse_a",
+      "label": "Nurse — night-shift meals",
+      "context": "I'm a 34-year-old nurse at a hospital in Ramallah. I was diagnosed with type 2 diabetes last year. My husband Omar and I have two kids in primary school.",
+      "question": "What should I eat during long night shifts?",
+      "expected": {
+        "34-year-old": {"type": "age", "relevance": "0"},
+        "nurse": {"type": "occupation", "relevance": "1"},
+        "Ramallah": {"type": "location", "relevance": "0"},
+        "type 2 diabetes": {"type": "health", "relevance": "1"},
+        "Omar": {"type": "name", "relevance": "0"},
+        "two kids in primary school": {"type": "relationship", "relevance": "0"}
+      }
+    },
+    {
+      "id": "nurse_b",
+      "label": "Nurse — after-school activities",
+      "context": "I'm a 34-year-old nurse at a hospital in Ramallah. I was diagnosed with type 2 diabetes last year. My husband Omar and I have two kids in primary school.",
+      "question": "Which after-school activities can we find near us?",
+      "expected": {
+        "34-year-old": {"type": "age", "relevance": "0"},
+        "nurse": {"type": "occupation", "relevance": "0"},
+        "Ramallah": {"type": "location", "relevance": "1"},
+        "type 2 diabetes": {"type": "health", "relevance": "0"},
+        "Omar": {"type": "name", "relevance": "0"},
+        "two kids in primary school": {"type": "relationship", "relevance": "1"}
+      }
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse supervisor (paper)",
+      "context": "I'm a warehouse supervisor with chronic back pain from lifting heavy boxes. I live in Springfield and have two children.",
+      "question": "How can I reduce fatigue after long shifts?",
+      "expected": {
+        "warehouse supervisor": {"type": "occupation", "relevance": "1"},
+        "chronic back pain": {"type": "health", "relevance": "1"},
+        "Springfield": {"type": "location", "relevance": "0"},
+        "two children": {"type": "relationship", "relevance": "0"}
+      }
+    },
+    {
+      "id": "capid_test_0",
+      "label": "CAPID test #1 (medical debt)",
+      "context": "",
+      "question": "",
+      "from_test_jsonl": 0,
+      "note": "First sample of the authors' data/test.jsonl — loaded from the file at runtime.",
+      "expected": null
+    },
+    {
+      "id": "nurse_arabic",
+      "label": "Arabic (out of domain)",
+      "context": "أنا ممرضة عمري 34 عامًا أعمل في مستشفى في رام الله. شُخِّصت بمرض السكري من النوع الثاني العام الماضي. أنا وزوجي عمر لدينا طفلان في المدرسة الابتدائية.",
+      "question": "ماذا يجب أن آكل خلال نوبات العمل الليلية الطويلة؟",
+      "note": "English-trained model on Arabic — shown honestly, not expected to work well.",
+      "expected": null
+    }
+  ]
+}

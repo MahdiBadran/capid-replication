@@ -1,0 +1,6 @@
+# UI only. The model deps (unsloth, torch, transformers, bitsandbytes) are
+# installed by the Colab notebook on the T4 runtime, not from here.
+gradio==4.44.1
+huggingface_hub==0.25.2
+# For CPU-only development / tests:
+pytest>=7.0
