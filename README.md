@@ -107,12 +107,56 @@ bash scoring/make_all.sh
 Python 3.10+ with NumPy and Matplotlib (tested with Python 3.10.5, NumPy 1.26.4, Matplotlib 3.9.1).
 The only randomness is the bootstrap for confidence intervals (2,000 resamples, seed 42).
 
+## Live demo
+
+A small chat-style web page (in [`demo/`](demo/)) that runs the released 8B model the same way
+the results above were produced: you type a **context** and a **question**, and it shows the
+detected PII spans highlighted (blue = kept, yellow = masked), a label table, the masked text
+`C'` that would be sent to a cloud LLM, the raw model JSON, and warnings. Previous queries stay
+above like a chat, and example buttons fill in prepared cases.
+
+**Launch on Colab (T4):** open
+[`notebooks/CAPID_demo_colab.ipynb`](notebooks/CAPID_demo_colab.ipynb), set
+`Runtime → Change runtime type → T4 GPU`, and `Run all`. The notebook clones this repo and the
+authors' repo at the pinned commit, installs the dependencies, runs the CPU tests, loads
+`ponoma16/capid-llama8b-lora` (public — no token needed), fills `demo/cached_outputs.json`, and
+prints a **public Gradio share link** to open on the projector.
+
+**Three modes** (dropdown in the page, or the `CAPID_MODE` env var):
+
+| Mode | What it does | GPU |
+|---|---|---|
+| `live` | the real model, one sample at a time (batch 1, no padding), greedy, stop at first closed JSON | yes |
+| `cached` | prepared examples answered from `demo/cached_outputs.json`; other inputs show "live model not loaded" | no |
+| `mock` | fake but well-formed JSON, for building the UI on a laptop | no |
+
+The model settings match the two changes documented above: **batch size 1** and the
+**first-JSON-done stopping rule**. The prompt (`INSTRUCTION`, `ALPACA_PROMPT`) is copied verbatim
+from the authors' `instructions.py` at the pinned commit, including its training-time typos.
+
+**Develop / test on a laptop (no GPU):**
+
+```bash
+pip install -r demo/requirements.txt
+python -m pytest demo/tests/ -q          # CPU-only tests for the core logic
+CAPID_MODE=mock python demo/app.py       # the UI with fake outputs
+```
+
+<!-- Screenshot placeholder: add assets/capid_demo_screenshot.png after the first Colab run. -->
+![CAPID demo page (placeholder — add a screenshot after the first run)](assets/capid_demo_screenshot.png)
+
 ## Files
 
 ```
+demo/                              chat-style web demo (see "Live demo" above)
+  capid_core.py                    pure-Python logic: prompt, JSON parse, mask, highlight (no GPU)
+  model.py                         loads the 8B model, predict(context, question) -> (raw, seconds)
+  app.py                           Gradio UI (modes: live / cached / mock)
+  examples.json, cached_outputs.json, tests/test_core.py
 notebooks/
   CAPID_kaggle_full_run.ipynb      full run on Kaggle: released 8B, 3B re-trained, scoring, tables
   CAPID_colab_run_v3.ipynb         the same on Colab (outputs on Google Drive)
+  CAPID_demo_colab.ipynb           launches the live demo on a T4 and prints a public link
   pilot_runs/                      10-sample Colab pilots with outputs: batch 4 (21 Nov) and batch 1 (29 Nov)
 patches/
   make_predict_variants.py         makes predict_bs1.py and predict_bs1_json.py from their predict.py
